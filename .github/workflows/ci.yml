@@ -36,7 +36,8 @@ jobs:
   checks:
     # A Kibana plugin only builds inside a Kibana checkout, and bootstrapping Kibana is the expensive step, so all checks share one job.
     name: Lint, type-check, test, build
-    runs-on: ubuntu-latest
+    # Kibana's bootstrap installs Playwright browsers, and the Playwright version pinned in Kibana 8.19 does not support newer Ubuntu releases.
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - name: Free disk space
