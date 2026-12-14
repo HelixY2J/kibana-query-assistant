@@ -1,5 +1,4 @@
 import type { ElasticsearchClient, KibanaRequest } from '@kbn/core/server';
-import type { NavigationServerPluginSetup } from '@kbn/navigation-plugin/server';
 import type {
   EncryptedSavedObjectsPluginSetup,
   EncryptedSavedObjectsPluginStart,
@@ -14,12 +13,7 @@ import type { QueryPipeline } from './services/query/query.pipeline';
 import type { CacheService } from './services/cache/cache.service';
 import type { QuerySearchProvider } from './services/execution';
 
-// ---------------------------------------------------------------------------
-// Plugin dependency contracts
-// ---------------------------------------------------------------------------
-
 export interface PluginSetupDependencies {
-  navigation: NavigationServerPluginSetup;
   encryptedSavedObjects: EncryptedSavedObjectsPluginSetup;
 }
 
@@ -27,19 +21,13 @@ export interface PluginStartDependencies {
   encryptedSavedObjects: EncryptedSavedObjectsPluginStart;
 }
 
-// ---------------------------------------------------------------------------
 // Plugin contract surfaces
-// ---------------------------------------------------------------------------
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface QueryCopilotPluginSetup {}
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface QueryCopilotPluginStart {}
 
-// ---------------------------------------------------------------------------
 // Plugin context — passed to route handlers and downstream services
-// ---------------------------------------------------------------------------
 
 export interface QueryCopilotContext {
   readonly config: ConfigService;
