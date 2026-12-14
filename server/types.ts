@@ -23,8 +23,10 @@ export interface PluginStartDependencies {
 
 // Plugin contract surfaces
 
+// eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface QueryCopilotPluginSetup {}
 
+// eslint-disable-next-line @typescript-eslint/no-empty-interface
 export interface QueryCopilotPluginStart {}
 
 // Plugin context — passed to route handlers and downstream services
